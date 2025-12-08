@@ -1,10 +1,10 @@
-# Importamos el módulo 'string' para obtener conjuntos de caracteres como letras y números
+# Libreria de letras y numeros
 import string
 
-# Importamos el módulo 'secrets' para generar datos aleatorios de forma segura (ideal para contraseñas)
+# Datos Aleatorios
 import secrets
 
-# Definimos una función para generar la contraseña segura
+# SSe define funcion
 def generar_contrasena(longitud=12, mayus=True, minus=True, nums=True, simbolos=True):
     # Inicializamos una cadena vacía para almacenar los caracteres posibles
     caracteres = ""
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     print("=== Generador de Contraseñas Seguras ===")
 
     # Pedimos al usuario la longitud deseada para la contraseña y la convertimos a entero
-    longitud = int(input("Ingresa la longitud de la contraseña: "))
+    longitud = int(input("Ingresa la longitud de la contraseña segura: "))
 
     # Preguntamos si quiere incluir mayúsculas y convertimos la respuesta a True/False
     print("Incluye mayúsculas? (s/n): ", end="")
