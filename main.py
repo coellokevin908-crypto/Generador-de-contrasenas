@@ -1,70 +1,57 @@
-# Libreria de letras y numeros
 import string
-
-# Datos Aleatorios
 import secrets
 
-# SSe define funcion
 def generar_contrasena(longitud=12, mayus=True, minus=True, nums=True, simbolos=True):
-    # Inicializamos una cadena vacía para almacenar los caracteres posibles
+    # Creamos la cadena de caracteres posibles
     caracteres = ""
 
-    # Si el usuario quiere incluir mayúsculas, las agregamos
     if mayus:
-        caracteres += string.ascii_uppercase  # Letras A-Z
-
-    # Si quiere incluir minúsculas, las agregamos
+        caracteres += string.ascii_uppercase
     if minus:
-        caracteres += string.ascii_lowercase  # Letras a-z
-
-    # Si quiere incluir números, los agregamos
+        caracteres += string.ascii_lowercase
     if nums:
-        caracteres += string.digits           # Dígitos 0-9
-
-    # Si quiere incluir símbolos, los agregamos
+        caracteres += string.digits
     if simbolos:
-        caracteres += string.punctuation      # Símbolos especiales como !, @, #
+        caracteres += string.punctuation
 
-    # Si no se seleccionó ningún tipo de carácter, lanzamos un error para que el usuario corrija
     if len(caracteres) == 0:
+        # Si no se seleccionó ningún tipo de caracter, lanzamos un error
         raise ValueError("Debe seleccionar al menos un tipo de caracteres")
 
-    # Generamos la contraseña seleccionando aleatoriamente caracteres seguros de la lista
+    # Generamos la contraseña usando secrets.choice que es seguro para contraseñas
     contraseña = ''.join(secrets.choice(caracteres) for _ in range(longitud))
-
-    # Devolvemos la contraseña generada
     return contraseña
 
-# Esta parte se ejecuta solo si corremos este archivo directamente
 if __name__ == "__main__":
     print("=== Generador de Contraseñas Seguras ===")
 
-    # Pedimos al usuario la longitud deseada para la contraseña y la convertimos a entero
-    longitud = int(input("Ingresa la longitud de la contraseña segura: "))
+    # Validamos la longitud usando un ciclo while hasta que el usuario ingrese un número válido
+    while True:
+        try:
+            longitud = int(input("Ingresa la longitud de la contraseña (mínimo 6): "))
+            if longitud < 6:
+                print("Por seguridad, la longitud mínima es 6. Intenta de nuevo.")
+                continue
+            break
+        except ValueError:
+            print("Entrada inválida. Debes ingresar un número entero.")
 
-    # Preguntamos si quiere incluir mayúsculas y convertimos la respuesta a True/False
-    print("Incluye mayúsculas? (s/n): ", end="")
-    mayus = input().lower() == "s"
+    # Validamos que el usuario seleccione al menos un tipo de caracter
+    while True:
+        mayus = input("Incluye mayusculas? (s/n): ").lower() == "s"
+        minus = input("Incluye minusculas? (s/n): ").lower() == "s"
+        nums = input("Incluye numeros? (s/n): ").lower() == "s"
+        simbolos = input("Incluye simbolos? (s/n): ").lower() == "s"
 
-    # Preguntamos si quiere incluir minúsculas
-    print("Incluye minúsculas? (s/n): ", end="")
-    minus = input().lower() == "s"
-
-    # Preguntamos si quiere incluir números
-    print("Incluye números? (s/n): ", end="")
-    nums = input().lower() == "s"
-
-    # Preguntamos si quiere incluir símbolos especiales
-    print("Incluye símbolos? (s/n): ", end="")
-    simbolos = input().lower() == "s"
+        if mayus or minus or nums or simbolos:
+            break
+        else:
+            print("Debes seleccionar al menos un tipo de caracter para la contraseña. Intenta de nuevo.")
 
     try:
-        # Intentamos generar la contraseña con las opciones seleccionadas
+        # Generamos la contraseña con las opciones seleccionadas
         password = generar_contrasena(longitud, mayus, minus, nums, simbolos)
-
-        # Mostramos la contraseña generada al usuario
         print("\nTu contraseña segura es:", password)
 
     except ValueError as e:
-        # Si hubo un error (por ejemplo, ninguna opción seleccionada), mostramos el mensaje
         print("Error:", e)
